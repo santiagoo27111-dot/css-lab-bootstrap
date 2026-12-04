@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="es-CO" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aprende nueve temas de CSS con ejemplos, un laboratorio interactivo y un quiz. Una guía creada con Bootstrap.">
+  <meta name="theme-color" content="#102f28">
+  <title>CSS Lab | Guía interactiva de CSS</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="tema.js"></script>
+  <link rel="stylesheet" href="assets/bootstrap.min.css">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="assets/bootstrap.bundle.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body id="inicio">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg container" aria-label="Navegación principal">
+      <a class="navbar-brand brand d-inline-flex align-items-center" href="#inicio">
+        <span class="brand-mark bi bi-braces" aria-hidden="true"></span><span>CSS<span class="brand-accent"> Lab</span></span>
+      </a>
+      <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-controls="menu" aria-label="Abrir menú">
+        <span class="bi bi-list" aria-hidden="true"></span>
+      </button>
+      <div class="offcanvas offcanvas-end" id="menu" tabindex="-1" aria-labelledby="titulo-menu">
+        <div class="offcanvas-header">
+          <h2 class="offcanvas-title h5" id="titulo-menu">CSS Lab</h2>
+          <button class="btn-close" type="button" data-bs-dismiss="offcanvas" aria-label="Cerrar menú"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav mx-lg-auto align-items-lg-center gap-lg-3">
+            <li class="nav-item"><a class="nav-link" href="#temario">Temario</a></li>
+            <li class="nav-item"><a class="nav-link" href="#laboratorio">Laboratorio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#quiz">Quiz</a></li>
+          </ul>
+          <button class="btn btn-outline-secondary theme-button" type="button" id="theme" aria-label="Tema oscuro" aria-pressed="false">
+            <span class="bi bi-moon-stars" aria-hidden="true"></span><span class="d-lg-none">Tema oscuro</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" aria-labelledby="titulo-principal">
+      <div class="hero-band">
+        <div class="container">
+          <div class="row align-items-center gy-5 gx-xl-5">
+        <div class="col-lg-6">
+          <p class="eyebrow"><span class="bi bi-code-slash" aria-hidden="true"></span> Guía interactiva de CSS</p>
+          <h1 id="titulo-principal">CSS que <span>toma forma.</span></h1>
+          <p class="hero-lead">Aprende cómo se estiliza una página web, prueba qué cambia al aplicar una regla y practica los nueve temas del curso.</p>
+          <div class="d-flex flex-wrap gap-2 hero-actions">
+            <a class="btn btn-primary" href="#temario"><span class="bi bi-journal-code" aria-hidden="true"></span> Explorar el temario</a>
+            <a class="btn btn-outline-secondary" href="#laboratorio"><span class="bi bi-play-circle" aria-hidden="true"></span> Probar el laboratorio</a>
+          </div>
+          <p class="hero-credit"><span class="bi bi-bootstrap" aria-hidden="true"></span> Construido con Bootstrap 5</p>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-stage">
+            <span class="stage-corners" aria-hidden="true"></span>
+            <div class="hero-window">
+              <div class="window-bar">
+                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>estilos.css</span>
+                <span class="bi bi-code-slash" aria-hidden="true"></span>
+              </div>
+              <div class="window-main">
+                <div class="hero-code" aria-label="Código de ejemplo">
+                  <span class="window-label">Editor CSS</span>
+                  <pre><code><span class="syntax-name">.tarjeta</span> {
+  <span class="syntax-prop">display</span>: grid;
+  <span class="syntax-prop">gap</span>: <span class="syntax-value">12px</span>;
+  <span class="syntax-prop">background</span>: <span class="syntax-value">#ffd779</span>;
+  <span class="syntax-prop">border-radius</span>: <span class="syntax-value">16px</span>;
+}</code></pre>
+                </div>
+                <div class="hero-preview" id="hero-preview">
+                  <span class="window-label">Vista previa</span>
+                  <div class="mini-card">
+                    <span class="mini-art" aria-hidden="true">Aa</span>
+                    <strong>Tu primera tarjeta</strong>
+                    <span>Estilos que toman forma.</span>
+                  </div>
+                </div>
+              </div>
+              <div class="window-control form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="apply-css" aria-controls="hero-preview" checked>
+                <label class="form-check-label" for="apply-css">Aplicar estilos CSS</label>
+              </div>
+            </div>
+            <span class="floating-icon bi bi-layers" aria-hidden="true"></span>
+          </div>
+        </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="container course-trail" aria-label="Secciones de la guía">
+        <a href="#temario"><span class="bi bi-journal-code" aria-hidden="true"></span><span><strong>9 temas</strong><small>Conceptos y ejemplos</small></span></a>
+        <a href="#laboratorio"><span class="bi bi-sliders" aria-hidden="true"></span><span><strong>3 prácticas</strong><small>Práctica interactiva</small></span></a>
+        <a href="#quiz"><span class="bi bi-check2-circle" aria-hidden="true"></span><span><strong>5 preguntas</strong><small>Repaso con respuestas</small></span></a>
+      </nav>
+    </section>
+
+    <section class="container content-section syllabus" id="temario" aria-labelledby="titulo-temario">
+      <div class="row align-items-start gy-4 gx-xl-5">
+        <div class="col-lg-4 syllabus-intro">
+          <p class="eyebrow">Temario</p>
+          <h2 id="titulo-temario">Guía de estudio<span>.</span></h2>
+          <p>Recorre los nueve temas en el orden del curso. Cada lección incluye una explicación y un ejemplo de código.</p>
+          <figure class="guide-photo"><img src="assets/coding.webp" width="900" height="550" alt="Escritorio con un portátil y un editor de código en pantalla." loading="lazy"></figure>
+        </div>
+        <div class="col-lg-8">
+          <div class="row row-cols-1 g-2 syllabus-list">
+        <div class="col"><article class="card lesson-card h-100">
+          <div class="card-body"><div class="lesson-meta"><span class="lesson-icon bi bi-braces" aria-hidden="true"></span><span class="badge lesson-number">2.1</span></div>
+          <h3 class="card-title">Estructura y sintaxis</h3><p class="card-text">Identifica el selector, el bloque de declaraciones y los pares de propiedad y valor.</p>
+          <button class="btn lesson-button" data-bs-toggle="modal" data-bs-target="#lesson-modal" data-lesson="sintaxis" type="button" aria-label="Ver lección de estructura y sintaxis">Ver lección</button></div>
+        </article></div>
+        <div class="col"><article class="card lesson-card h-100">
+          <div class="card-body"><div class="lesson-meta"><span class="lesson-icon bi bi-file-earmark-code" aria-hidden="true"></span><span class="badge lesson-number">2.2</span></div>
+          <h3 class="card-title">Cómo incorporar CSS</h3><p class="card-text">Compara estilos internos, externos y en línea. Aprende cuándo elegir cada opción.</p>
+          <button class="btn lesson-button" data-bs-toggle="modal" data-bs-target="#lesson-modal" data-lesson="incorporacion" type="button" aria-label="Ver lección sobre cómo incorporar CSS">Ver lección</button></div>
+        </article></div>
+        <div class="col"><article class="card lesson-card h-100">
+          <div class="card-body"><div class="lesson-meta"><span class="lesson-icon bi bi-text-indent-left" aria-hidden="true"></span><span class="badge lesson-number">2.3</span></div>
+          <h3 class="card-title">Indentación, herencia y comentarios</h3><p class="card-text">Organiza tu código y reconoce qué estilos pasan del elemento padre a sus hijos.</p>
+          <button class="btn lesson-button" data-bs-toggle="modal" data-bs-target="#lesson-modal" data-lesson="herencia" type="button" aria-label="Ver lección de indentación, herencia y comentarios">Ver lección</button></div>
+        </article></div>
+        <div class="col"><article class="card lesson-card h-100">
+          <div class="card-body"><div class="lesson-meta"><span class="lesson-icon bi bi-sort-down" aria-hidden="true"></span><span class="badge lesson-number">2.4</span></div>
+          <h3 class="card-title">Niveles de especificidad</h3><p class="card-text">Calcula el peso de un selector y descubre qué regla prevalece cuando hay un conflicto.</p>
+          <button class="btn lesson-button" data-bs-toggle="modal" data-bs-target="#lesson-modal" data-lesson="especificidad" type="button" aria-label="Ver lección de niveles de especificidad">Ver lección</button></div>
+        </article></div>
+        <div class="col"><article class="card lesson-card h-100">
+          <div class="card-body"><div class="lesson-meta"><span class="lesson-icon bi bi-grid-3x3-gap" aria-hidden="true"></span><span class="badge lesson-number">2.5</span></div>
+          <h3 class="card-title">Flexbox, Grid y breakpoints</h3><p class="card-text">Alinea elementos, construye cuadrículas y adapta una distribución a distintos anchos.</p>
+          <button class="btn lesson-button" data-bs-toggle="modal" data-bs-target="#lesson-modal" data-lesson="distribucion" type="button" aria-label="Ver lección de Flexbox, Grid y breakpoints">Ver lección</button></div>
+        </article></div>
+        <div class="col"><article class="card lesson-card h-100">
+          <div class="card-body"><div class="lesson-meta"><span class="lesson-icon bi bi-phone" aria-hidden="true"></span><span class="badge lesson-number">2.6</span></div>
+          <h3 class="card-title">Media queries</h3><p class="card-text">Aplica reglas CSS cuando una condición se cumple, como alcanzar cierto ancho de pantalla.</p>
+          <button class="btn lesson-button" data-bs-toggle="modal" data-bs-target="#lesson-modal" data-lesson="media" type="button" aria-label="Ver lección de media queries">Ver lección</button></div>
+        </article></div>
+        <div class="col"><article class="card lesson-card h-100">
+          <div class="card-body"><div class="lesson-meta"><span class="lesson-icon bi bi-stars" aria-hidden="true"></span><span class="badge lesson-number">2.7</span></div>
+          <h3 class="card-title">Pseudoelementos</h3><p class="card-text">Da estilo a una parte de un elemento o añade un detalle visual con <code>::before</code> y <code>::after</code>.</p>
+          <button class="btn lesson-button" data-bs-toggle="modal" data-bs-target="#lesson-modal" data-lesson="pseudoelementos" type="button" aria-label="Ver lección de pseudoelementos">Ver lección</button></div>
+        </article></div>
+        <div class="col"><article class="card lesson-card h-100">
+          <div class="card-body"><div class="lesson-meta"><span class="lesson-icon bi bi-cursor" aria-hidden="true"></span><span class="badge lesson-number">2.8</span></div>
+          <h3 class="card-title">Pseudoclases</h3><p class="card-text">Selecciona elementos según su estado, su posición o una interacción del usuario.</p>
+          <button class="btn lesson-button" data-bs-toggle="modal" data-bs-target="#lesson-modal" data-lesson="pseudoclases" type="button" aria-label="Ver lección de pseudoclases">Ver lección</button></div>
+        </article></div>
+        <div class="col"><article class="card lesson-card h-100">
+          <div class="card-body"><div class="lesson-meta"><span class="lesson-icon bi bi-layers" aria-hidden="true"></span><span class="badge lesson-number">2.9</span></div>
+          <h3 class="card-title">Z-index</h3><p class="card-text">Controla el orden de las capas cuando varios elementos se superponen.</p>
+          <button class="btn lesson-button" data-bs-toggle="modal" data-bs-target="#lesson-modal" data-lesson="capas" type="button" aria-label="Ver lección de z-index">Ver lección</button></div>
+        </article></div>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-section content-section" id="laboratorio" aria-labelledby="titulo-laboratorio">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span class="bi bi-sliders" aria-hidden="true"></span> Laboratorio</p><h2 id="titulo-laboratorio">Cambia la regla.<br> Observa el resultado<span>.</span></h2></div>
+          <p>Alterna entre Flexbox y Grid, ajusta el ancho de la vista o sube una capa. El código refleja lo que sucede en cada demostración.</p>
+        </div>
+        <div class="lab-console">
+          <ul class="nav nav-tabs lab-tabs" role="tablist" aria-label="Demostraciones CSS">
+            <li class="nav-item" role="presentation"><button class="nav-link active" id="lab-layout-tab" data-bs-toggle="tab" data-bs-target="#lab-layout" type="button" role="tab" aria-controls="lab-layout" aria-selected="true"><span class="bi bi-grid-3x3-gap" aria-hidden="true"></span> Flexbox y Grid</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="lab-responsive-tab" data-bs-toggle="tab" data-bs-target="#lab-responsive" type="button" role="tab" aria-controls="lab-responsive" aria-selected="false"><span class="bi bi-phone" aria-hidden="true"></span> Media queries</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" id="lab-layers-tab" data-bs-toggle="tab" data-bs-target="#lab-layers" type="button" role="tab" aria-controls="lab-layers" aria-selected="false"><span class="bi bi-layers" aria-hidden="true"></span> Z-index</button></li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane show active" id="lab-layout" role="tabpanel" aria-labelledby="lab-layout-tab" tabindex="0">
+              <div class="row gx-lg-4 gy-4">
+                <div class="col-lg-5">
+                  <h3>El mismo contenido, dos distribuciones</h3>
+                  <p>Flexbox distribuye elementos a lo largo de un eje. Grid permite definir columnas y filas en conjunto.</p>
+                  <div class="btn-group layout-controls" role="group" aria-label="Modo de distribución">
+                    <input class="btn-check" type="radio" name="layout" value="flex" id="layout-flex" checked>
+                    <label class="btn btn-outline-secondary" for="layout-flex">Flexbox</label>
+                    <input class="btn-check" type="radio" name="layout" value="grid" id="layout-grid">
+                    <label class="btn btn-outline-secondary" for="layout-grid">Grid</label>
+                  </div>
+                  <pre class="lab-snippet"><code id="layout-code">.contenedor {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}</code></pre>
+                </div>
+                <div class="col-lg-7 d-flex">
+                  <div class="lab-display layout-demo" data-layout="flex" aria-label="Vista previa de distribución"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" id="lab-responsive" role="tabpanel" aria-labelledby="lab-responsive-tab" tabindex="0">
+              <div class="row gx-lg-4 gy-4">
+                <div class="col-lg-5">
+                  <h3>Un punto de quiebre real</h3>
+                  <p>La vista tiene una columna. A partir de 576 px la consulta activa dos columnas. El ancho corresponde a la vista de prueba.</p>
+                  <label for="responsive-width" class="form-label">Ancho de la vista <output id="responsive-value" for="responsive-width">420 px</output></label>
+                  <input type="range" class="form-range" id="responsive-width" min="320" max="850" step="1" value="420" list="breakpoint-values">
+                  <datalist id="breakpoint-values"><option value="320"></option><option value="576"></option><option value="850"></option></datalist>
+                  <pre class="lab-snippet"><code>@media (min-width: 576px) {
+  .tarjetas {
+    grid-template-columns: 1fr 1fr;
+  }
+}</code></pre>
+                </div>
+                <div class="col-lg-7">
+                  <div class="lab-display responsive-demo"><div class="viewport-fit" id="viewport-fit"><iframe id="responsive-frame" title="Vista CSS que cambia de una a dos columnas" sandbox></iframe></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane" id="lab-layers" role="tabpanel" aria-labelledby="lab-layers-tab" tabindex="0">
+              <div class="row gx-lg-4 gy-4">
+                <div class="col-lg-5">
+                  <h3>¿Qué capa queda delante?</h3>
+                  <p>La capa verde tiene <code>z-index: 1</code>. Ajusta el valor de la capa naranja para cambiar el orden dentro del mismo contexto.</p>
+                  <label for="layer-range" class="form-label">z-index de la capa naranja <output id="layer-value" for="layer-range">2</output></label>
+                  <input type="range" class="form-range" id="layer-range" min="0" max="4" step="1" value="2">
+                  <pre class="lab-snippet"><code id="layer-code">.naranja {
+  position: absolute;
+  z-index: 2;
+}</code></pre>
+                </div>
+                <div class="col-lg-7 d-flex">
+                  <div class="lab-display layer-demo" id="layer-preview" aria-label="Capas superpuestas">
+                    <span class="layer layer-amber">Naranja <b id="layer-text">2</b></span>
+                    <span class="layer layer-green">Verde <b>1</b></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container content-section" id="quiz" aria-labelledby="titulo-quiz">
+      <div class="quiz-layout">
+        <div class="quiz-intro">
+          <p class="eyebrow"><span class="bi bi-check2-circle" aria-hidden="true"></span> Quiz</p>
+          <h2 id="titulo-quiz">Pon a prueba<br> lo aprendido<span>.</span></h2>
+          <p>Cinco preguntas para repasar sintaxis, especificidad, diseño adaptable y selectores.</p>
+
+        </div>
+        <div class="card quiz-card">
+          <div class="card-body">
+            <div class="quiz-progress"><span id="quiz-step">Pregunta 1 de 5</span><span id="quiz-counter">0 de 5 resueltas</span></div>
+            <div class="progress" id="quiz-progress" role="progressbar" aria-label="Progreso del quiz" aria-valuenow="0" aria-valuemin="0" aria-valuemax="5"><div class="progress-bar"></div></div>
+            <form id="quiz-form">
+              <fieldset>
+                <legend id="question-text" tabindex="-1">¿Qué parte de una regla CSS indica a qué elementos se aplicará?</legend>
+                <div id="quiz-options"></div>
+              </fieldset>
+              <div class="alert quiz-feedback" id="quiz-feedback" role="status" hidden></div>
+              <div class="quiz-actions">
+                <button class="btn btn-primary" type="submit" id="check-answer">Comprobar respuesta</button>
+                <button class="btn btn-primary" type="button" id="next-question" hidden>Siguiente pregunta</button>
+              </div>
+            </form>
+            <div id="quiz-result" hidden>
+              <h3 id="result-heading" tabindex="-1"></h3><p id="result-text"></p>
+              <button class="btn btn-primary" type="button" id="restart-quiz"><span class="bi bi-arrow-repeat" aria-hidden="true"></span> Repetir el quiz</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="review-banner">
+        <div><p class="eyebrow">Bootstrap en esta página</p><h2>Encuentra los componentes en acción.</h2><p>El sitio usa la cuadrícula de Bootstrap, tarjetas, pestañas, ventanas modales, un menú lateral y controles de formulario.</p></div>
+        <button class="btn btn-outline-secondary" type="button" data-bs-toggle="modal" data-bs-target="#sources"><span class="bi bi-book" aria-hidden="true"></span> Consultar fuentes</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="container site-footer">
+    <span><strong>CSS Lab</strong> <span class="footer-by">· Harol Santiago Mengua Sánchez</span></span>
+    <a href="#inicio">Volver al inicio</a>
+  </footer>
+
+  <div class="modal fade" id="lesson-modal" tabindex="-1" aria-labelledby="lesson-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div><p class="eyebrow" id="lesson-number"></p><h2 class="modal-title" id="lesson-title" tabindex="-1"></h2></div>
+          <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Cerrar lección"></button>
+        </div>
+        <div class="modal-body" id="lesson-content"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cerrar lección</button>
+          <button type="button" class="btn btn-primary" id="next-lesson">Siguiente lección</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="sources" tabindex="-1" aria-labelledby="sources-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title" id="sources-title">Fuentes y créditos</h2><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Cerrar fuentes"></button></div>
+        <div class="modal-body">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item"><a href="https://developer.mozilla.org/es/docs/Web/CSS">Referencia de CSS en MDN</a></li>
+            <li class="list-group-item"><a href="https://getbootstrap.com/docs/5.3/">Documentación de Bootstrap 5.3</a></li>
+            <li class="list-group-item"><a href="https://icons.getbootstrap.com/">Bootstrap Icons</a></li>
+            <li class="list-group-item">Foto de <a href="https://www.pexels.com/photo/modern-workspace-with-laptop-and-code-display-34804016/">Daniil Komov en Pexels</a>.</li>
+            <li class="list-group-item">Diagramas de Flexbox, Grid y capas creados para esta guía. Tipografías Bricolage Grotesque y Source Sans 3 con licencia SIL OFL.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <template id="lesson-sintaxis">
+    <p>Una regla suele tener un <strong>selector</strong> y un bloque delimitado por llaves. El selector indica a qué elementos se aplica. Cada declaración del bloque combina una <strong>propiedad</strong>, dos puntos y un <strong>valor</strong>.</p>
+    <pre><code>.tarjeta {
+  color: #146a5a;
+  padding: 1rem;
+}</code></pre>
+    <ul>
+      <li><code>.tarjeta</code> selecciona elementos que tienen la clase <code>tarjeta</code>.</li>
+      <li><code>color</code> y <code>padding</code> son propiedades. <code>#146a5a</code> y <code>1rem</code> son sus valores.</li>
+      <li>El punto y coma separa las declaraciones. Es buena práctica escribirlo también al final de la última.</li>
+    </ul>
+    <div class="example-card"><code>&lt;article class="tarjeta"&gt;</code><p class="example-syntax mb-0">Este texto tiene un color naranja y espacio interior gracias a la regla.</p></div>
+  </template>
+  <template id="lesson-incorporacion">
+    <p>Puedes cargar CSS desde un archivo, escribirlo en el documento HTML o aplicarlo a un elemento específico.</p>
+    <div class="accordion" id="css-methods">
+      <div class="accordion-item">
+        <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#css-externo" aria-expanded="true" aria-controls="css-externo">Externo · Archivo separado</button></h3>
+        <div class="accordion-collapse collapse show" id="css-externo" data-bs-parent="#css-methods"><div class="accordion-body">
+          <p>Enlaza el archivo <code>.css</code> desde el <code>&lt;head&gt;</code>. Es útil cuando varias páginas comparten reglas o quieres mantener la estructura y los estilos en archivos separados.</p>
+          <pre><code>&lt;link rel="stylesheet" href="estilos.css"&gt;</code></pre>
+        </div></div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#css-interno" aria-expanded="false" aria-controls="css-interno">Interno · Etiqueta &lt;style&gt;</button></h3>
+        <div class="accordion-collapse collapse" id="css-interno" data-bs-parent="#css-methods"><div class="accordion-body">
+          <p>Escribe reglas dentro de la etiqueta <code>&lt;style&gt;</code>, normalmente en el <code>&lt;head&gt;</code>. Sirve para una demostración o una página con estilos propios.</p>
+          <pre><code>&lt;style&gt;
+  .aviso { color: seagreen; }
+&lt;/style&gt;</code></pre>
+        </div></div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#css-en-linea" aria-expanded="false" aria-controls="css-en-linea">En línea · Atributo style</button></h3>
+        <div class="accordion-collapse collapse" id="css-en-linea" data-bs-parent="#css-methods"><div class="accordion-body">
+          <p>Aplica declaraciones directamente al elemento con el atributo <code>style</code>. Una regla compartida con una clase es más fácil de mantener cuando varios elementos necesitan el mismo estilo.</p>
+          <pre><code>&lt;p style="color: seagreen;"&gt;Hola&lt;/p&gt;</code></pre>
+        </div></div>
+      </div>
+    </div>
+  </template>
+  <template id="lesson-herencia">
+    <p>La <strong>indentación</strong> visualiza la estructura del código. Usa una convención consistente, como dos espacios dentro de las llaves. CSS no usa esa sangría para delimitar el bloque.</p>
+    <p>La <strong>herencia</strong> permite que propiedades como <code>color</code> y <code>font-family</code> pasen del padre al hijo cuando el hijo no tiene un valor propio. <code>padding</code> y <code>margin</code> no se heredan por defecto. La palabra clave <code>inherit</code> permite solicitar la herencia explícitamente.</p>
+    <pre><code>/* Tema base de la sección */
+.seccion {
+  color: seagreen;
+  padding: 1rem;
+}</code></pre>
+    <p>Si un <code>&lt;p&gt;</code> está dentro de <code>.seccion</code>, puede heredar el color. El espacio interior sigue perteneciendo a la sección. Los <strong>comentarios</strong> van entre <code>/*</code> y <code>*/</code>, no se muestran en la página y no se pueden anidar.</p>
+  </template>
+  <template id="lesson-especificidad">
+    <p>Cuando varias declaraciones normales compiten dentro del mismo origen y capa, la especificidad ayuda a decidir cuál prevalece. Se compara de izquierda a derecha: <strong>ID</strong>, <strong>clases, atributos y pseudoclases</strong>, y <strong>tipos de elemento y pseudoelementos</strong>.</p>
+    <div class="table-responsive"><table class="table table-sm align-middle">
+      <caption class="visually-hidden">Ejemplos de peso de selectores</caption>
+      <thead><tr><th scope="col">Selector</th><th scope="col">Peso (ID–clase–tipo)</th></tr></thead>
+      <tbody><tr><td><code>p</code></td><td>0–0–1</td></tr><tr><td><code>.aviso</code></td><td>0–1–0</td></tr><tr><td><code>p.aviso:hover</code></td><td>0–2–1</td></tr><tr><td><code>#mensaje</code></td><td>1–0–0</td></tr></tbody>
+    </table></div>
+    <pre><code>p        { color: gray; }
+.aviso   { color: blue; }
+#mensaje { color: teal; }</code></pre>
+    <p>Para <code>&lt;p id="mensaje" class="aviso"&gt;</code> gana el ID en este ejemplo. Si todas las prioridades anteriores y el peso empatan, prevalece la declaración que aparece al final. Los estilos en línea normales prevalecen sobre reglas normales de autor, pero la cascada también tiene en cuenta el origen, la importancia, las capas y, cuando aplica, la proximidad de ámbito.</p>
+  </template>
+  <template id="lesson-distribucion">
+    <p><strong>Flexbox</strong> ordena elementos a lo largo de un eje principal, como los controles de un menú. <strong>CSS Grid</strong> permite definir filas y columnas al mismo tiempo. Un <strong>breakpoint</strong> es el ancho desde el que cambiamos la distribución.</p>
+    <img class="lesson-illustration" src="assets/flex-grid.webp" width="952" height="450" alt="Flexbox alinea cuatro elementos en una fila. CSS Grid coloca los mismos cuatro elementos en una cuadrícula de dos columnas por dos filas.">
+    <pre><code>.menu {
+  display: flex;
+  gap: 1rem;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}</code></pre>
+    <p>La cuadrícula de Bootstrap usa Flexbox y 12 columnas. Por ejemplo, <code>col-12 col-md-6</code> hace que un elemento ocupe todo el ancho al inicio y la mitad desde <code>md</code>.</p>
+    <div class="table-responsive"><table class="table table-sm align-middle">
+      <caption class="visually-hidden">Breakpoints predeterminados de Bootstrap 5.3</caption>
+      <thead><tr><th scope="col">Nivel de Bootstrap</th><th scope="col">Ancho de la vista</th></tr></thead>
+      <tbody><tr><td><code>xs</code> (sin infijo)</td><td>Menos de 576 px</td></tr><tr><td><code>sm</code></td><td>Desde 576 px</td></tr><tr><td><code>md</code></td><td>Desde 768 px</td></tr><tr><td><code>lg</code></td><td>Desde 992 px</td></tr><tr><td><code>xl</code></td><td>Desde 1200 px</td></tr><tr><td><code>xxl</code></td><td>Desde 1400 px</td></tr></tbody>
+    </table></div>
+  </template>
+  <template id="lesson-media">
+    <p>Una <strong>media query</strong> evalúa una condición sobre el entorno. Si se cumple, las reglas del bloque <code>@media</code> participan en la cascada. Puedes consultar el ancho de la ventana, la preferencia por menos movimiento o el esquema de color.</p>
+    <pre><code>.galeria {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 576px) {
+  .galeria {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}</code></pre>
+    <p>El ejemplo empieza con una columna y añade una segunda desde 576&nbsp;px. Diseñar primero para un ancho pequeño y luego ampliar se conoce como <em>mobile first</em>.</p>
+  </template>
+  <template id="lesson-pseudoelementos">
+    <p>Un <strong>pseudoelemento</strong> selecciona una parte de un elemento o genera una caja que se puede estilizar. Usa dos puntos dobles, como en <code>::first-letter</code>, <code>::before</code> y <code>::after</code>.</p>
+    <pre><code>.nota::before {
+  content: "";
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-inline-end: 0.5rem;
+  border-radius: 50%;
+  background: seagreen;
+}</code></pre>
+    <div class="example-card"><p class="example-note mb-0">El punto verde se genera con <code>::before</code>.</p></div>
+    <p>Para información que las personas deban leer o que necesite un lector de pantalla, conserva el texto en el HTML. Usa contenido generado para detalles visuales.</p>
+  </template>
+  <template id="lesson-pseudoclases">
+    <p>Una <strong>pseudoclase</strong> selecciona un elemento que ya existe cuando cumple una condición. <code>:hover</code> responde al puntero, <code>:focus-visible</code> indica un foco que el navegador considera necesario mostrar, <code>:checked</code> selecciona controles marcados y <code>:nth-child(2)</code> selecciona al segundo hijo.</p>
+    <pre><code>.enlace:hover,
+.enlace:focus-visible {
+  text-decoration: underline;
+}
+
+input:checked + label {
+  font-weight: 700;
+}</code></pre>
+    <div class="example-card"><a class="example-hover" href="https://developer.mozilla.org/es/docs/Web/CSS/Pseudo-classes" target="_blank" rel="noopener">Pasa el puntero o enfoca este enlace con Tab</a>
+      <div class="form-check mt-2 example-checked"><input class="form-check-input" id="pseudo-check" type="checkbox"><label class="form-check-label" for="pseudo-check">Márcame para probar :checked</label></div>
+    </div>
+  </template>
+  <template id="lesson-capas">
+    <p><code>z-index</code> controla el orden de apilamiento de elementos posicionados y de elementos que son ítems de Flexbox o Grid. Comparados dentro del mismo contexto, los niveles positivos más altos suelen quedar por delante de los más bajos.</p>
+    <img class="lesson-illustration" src="assets/capas.webp" width="952" height="450" alt="Dos tarjetas se superponen. La naranja con z-index 3 cubre parte de la verde con z-index 1 dentro del mismo contexto.">
+    <pre><code>.escena { position: relative; isolation: isolate; }
+.fondo  { position: absolute; z-index: 1; }
+.frente { position: absolute; z-index: 3; }</code></pre>
+    <p>Un <strong>contexto de apilamiento</strong> se ordena como un grupo. Propiedades como <code>isolation: isolate</code>, <code>transform</code> o una opacidad menor que 1 pueden crear uno. Subir el <code>z-index</code> de un hijo no le permite escapar del contexto de su padre.</p>
+  </template>
+</body>
+</html>
